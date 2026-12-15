@@ -54,6 +54,7 @@ select,input{width:100%;padding:14px;border-radius:14px;border:1px solid #d8cbb8
 
 <section class="card" id="sondagem"><span class="tag">COMECE POR AQUI</span><h2 id="titulo">O que você procura?</h2><p style="color:#5b6575;line-height:1.5">Escolha casa, terreno ou aluguel, informe seus números e veja a parcela estimada. Depois é só enviar para mim no WhatsApp.</p>
 <label>Seu nome</label><input id="nome" placeholder="Como posso te chamar?">
+<label>Seu WhatsApp (com DDD)</label><input id="telefone" type="tel" inputmode="tel" placeholder="Ex.: (66) 99999-9999" oninput="mascaraFone(this)">
 <label>Você procura</label><select id="busca" onchange="ajustar()">
 <option>Revenda — casa pronta</option><option>Casa na planta</option><option>Terreno</option><option>Aluguel</option><option>Quero vender meu imóvel</option></select>
 
@@ -107,12 +108,15 @@ document.getElementById('compra').classList.toggle('oculto',aluguel);
 document.getElementById('titulo').textContent=aluguel?'Sondagem de aluguel':'O que você procura?';}
 
 let ultimoCalculo='';
+function mascaraFone(el){let d=el.value.replace(/\D/g,'').slice(0,11);if(d.length>6)el.value='('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7);else if(d.length>2)el.value='('+d.slice(0,2)+') '+d.slice(2);else el.value=d;}
 function mascaraMoeda(el){const d=el.value.replace(/\D/g,'');el.value=d?Number(d).toLocaleString('pt-BR'):'';}
 function numero(id){return Number(document.getElementById(id).value.replace(/\D/g,''))||0;}
 function brl(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});}
 function calcular(){
  const valor=numero('calcValor'), renda=numero('calcRenda'), fgts=numero('calcFgts'), entrada=numero('calcEntrada');
  const box=document.getElementById('calcResultado'); box.style.display='block';
+ const nome=document.getElementById('nome').value.trim(), fone=document.getElementById('telefone').value.replace(/\D/g,'');
+ if(!nome||fone.length<10){box.innerHTML='<strong>Para ver sua parcela, informe seu nome e seu WhatsApp</strong> no início do formulário. Assim o Charlles confere seu caso e te chama sem compromisso.';ultimoCalculo='';document.getElementById(!nome?'nome':'telefone').scrollIntoView({behavior:'smooth',block:'center'});return;}
  if(!valor||!renda){box.innerHTML='<strong>Informe o valor do imóvel e a renda familiar</strong> para calcular.';ultimoCalculo='';return;}
  let faixa,teto,juros;
  if(renda<=3200){faixa='Faixa 1';teto=210000;juros=renda<=2160?4.75:(renda<=2850?5.00:5.25);}
@@ -132,7 +136,7 @@ function calcular(){
  if(entradaTotal<entradaRef)aviso+='<p style="color:#8a5a00"><strong>Entrada:</strong> como referência, os bancos financiam em torno de 80% do valor, ou seja, entrada em torno de '+brl(entradaRef)+' para este imóvel. Você informou '+brl(entradaTotal)+' (entrada + FGTS). Subsídios, quando aprovados, podem ajudar a compor essa entrada.</p>';
  if(comp>30)aviso+='<p style="color:#8a5a00"><strong>Parcela acima de 30% da renda.</strong> A Caixa costuma limitar o comprometimento. Entrada maior ou imóvel de menor valor ajuda na aprovação.</p>';
  const menor=Math.min(sac,price), sistema=sac<=price?'SAC':'Price';
- ultimoCalculo='Cálculo estimado: '+faixa+', imóvel '+brl(valor)+', renda '+brl(renda)+', entrada '+brl(entrada)+', FGTS '+brl(fgts)+', financiado '+brl(financiado)+', parcela estimada ('+sistema+') '+brl(menor)+'.';
+ ultimoCalculo='Nome: '+nome+' | WhatsApp: '+document.getElementById('telefone').value+'\nCálculo estimado: '+faixa+', imóvel '+brl(valor)+', renda '+brl(renda)+', entrada '+brl(entrada)+', FGTS '+brl(fgts)+', financiado '+brl(financiado)+', parcela estimada ('+sistema+') '+brl(menor)+'.';
  box.innerHTML='<div style="font-size:13px;font-weight:900;letter-spacing:.06em;color:#8a6d3b">SUA PARCELA ESTIMADA • '+faixa.toUpperCase()+'</div>'
  +'<div style="font-size:28px;font-weight:900;color:#14213d;margin:6px 0">'+brl(menor)+'<span style="font-size:14px;color:#5b6575">/mês (menor parcela, sistema '+sistema+')</span></div>'
  +'<div>Prazo até <strong>35 anos</strong> • Juros estimados: <strong>'+juros.toFixed(2).replace('.',',')+'% ao ano + TR</strong></div>'
