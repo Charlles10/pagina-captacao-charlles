@@ -1,72 +1,94 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Charlles Sacramento — Imóveis em Primavera do Leste</title>
-<meta name="description" content="Simulação sem compromisso e imóveis em Primavera do Leste-MT. Charlles Sacramento, CRECI-MT 19741.">
+<meta name="description" content="Revendas, casas na planta, lançamentos e aluguel em Primavera do Leste-MT. Simulação e sondagem rápida no WhatsApp.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0b1220;color:#fff}
-.wrap{max-width:560px;margin:0 auto;padding:28px 18px 110px}
-.avatar{width:104px;height:104px;border-radius:50%;margin:8px auto 14px;display:grid;place-items:center;font-size:38px;font-weight:800;background:linear-gradient(135deg,#f97316,#facc15);color:#111827;border:4px solid #ffffff22}
-h1{text-align:center;margin:0;font-size:30px} .sub{text-align:center;color:#cbd5e1;margin:8px 0 22px;line-height:1.45}
-.card{background:#111c30;border:1px solid #ffffff1f;border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 18px 40px #0006}
-.tag{display:inline-block;background:#f97316;color:#fff;font-weight:700;font-size:12px;letter-spacing:.06em;padding:6px 10px;border-radius:999px}
-h2{margin:12px 0 6px;font-size:24px}.price{font-size:32px;font-weight:900;color:#4ade80;margin:8px 0}
-p{color:#dbeafe;line-height:1.55}.specs{display:flex;gap:8px;flex-wrap:wrap}.specs span{background:#ffffff14;border-radius:999px;padding:7px 11px;font-size:14px}
-.btn{display:block;text-align:center;text-decoration:none;font-weight:800;border-radius:16px;padding:16px;margin-top:16px}
-.whats{background:#25d366;color:#052e16}.ghost{border:1px solid #ffffff33;color:#fff}
-label{display:block;margin:14px 0 6px;color:#e2e8f0;font-weight:650}
-input,select{width:100%;padding:14px;border-radius:14px;border:1px solid #ffffff2b;background:#0b1220;color:#fff;font-size:16px}
-.small{font-size:13px;color:#94a3b8;text-align:center;line-height:1.5}
-.sticky{position:fixed;left:0;right:0;bottom:0;padding:12px 18px;background:#0b1220ee;backdrop-filter:blur(10px)}
-.sticky a{max-width:524px;margin:0 auto}
-</style>
-</head>
-<body>
+:root{--azul:#14213d;--azul2:#1d3357;--dourado:#c4a265;--areia:#f5ede3;--branco:#fff;--texto:#1f2937;--verde:#25d366}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--areia);color:var(--texto)}
+header{background:linear-gradient(160deg,var(--azul),var(--azul2));color:#fff;padding:34px 18px 28px;text-align:center}
+.avatar{width:96px;height:96px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font-size:34px;font-weight:900;color:var(--azul);background:linear-gradient(135deg,#e8d5a3,var(--dourado));border:3px solid #ffffff55}
+h1{margin:0;font-size:30px;letter-spacing:-.02em}.sub{color:#dbeafe;line-height:1.5;margin:10px auto 0;max-width:520px}
+.linha{width:64px;height:4px;border-radius:99px;background:var(--dourado);margin:18px auto 0}
+.wrap{max-width:620px;margin:0 auto;padding:20px 16px 112px}
+.card{background:#fff;border:1px solid #e7ddcf;border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 14px 34px #14213d14}
+.tag{display:inline-block;background:var(--azul);color:#f3d9a4;font-weight:800;font-size:12px;letter-spacing:.07em;padding:6px 10px;border-radius:999px}
+h2{margin:12px 0 6px;font-size:25px;color:var(--azul)}p{line-height:1.55;color:#475569}
+.price{font-size:32px;font-weight:900;color:var(--azul);margin:8px 0}.price span{color:var(--dourado)}
+.specs{display:flex;gap:8px;flex-wrap:wrap}.specs span{background:var(--areia);border:1px solid #e7ddcf;border-radius:999px;padding:7px 11px;font-size:14px}
+ul{padding-left:20px;line-height:1.8;color:#334155}.btn{display:block;text-align:center;text-decoration:none;font-weight:900;border-radius:16px;padding:16px;margin-top:16px;border:0;width:100%;font-size:16px;cursor:pointer}
+.whats{background:var(--verde);color:#052e16}.ouro{background:linear-gradient(135deg,#e8d5a3,var(--dourado));color:var(--azul)}
+label{display:block;margin:15px 0 6px;font-weight:750;color:var(--azul)}
+select,input{width:100%;padding:14px;border-radius:14px;border:1px solid #d8cbb8;background:#fff;font-size:16px;color:var(--texto)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini{background:var(--areia);border:1px solid #e7ddcf;border-radius:16px;padding:14px;text-align:center;font-weight:800;color:var(--azul)}
+.small{font-size:13px;color:#64748b;text-align:center;line-height:1.5}
+.sticky{position:fixed;left:0;right:0;bottom:0;padding:12px 16px;background:#f5ede3ee;backdrop-filter:blur(10px)}.sticky a{max-width:588px;margin:0 auto}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}h1{font-size:27px}}
+</style></head><body>
+<header><div class="avatar">CS</div><h1>Charlles Sacramento</h1>
+<p class="sub">Corretor de Imóveis em Primavera do Leste-MT<br>Gestor de Equipe Home Class • CRECI-MT 19741<br>Comprar, vender e investir com atendimento estratégico.</p><div class="linha"></div></header>
 <main class="wrap">
-<div class="avatar">CS</div>
-<h1>Charlles Sacramento</h1>
-<p class="sub">Corretor de Imóveis em Primavera do Leste-MT<br>Gestor de Equipe Home Class • CRECI-MT 19741</p>
+<section class="card"><span class="tag">COMECE POR AQUI</span><h2>O que você procura?</h2>
+<div class="grid"><div class="mini">Revendas<br><small>casas prontas</small></div><div class="mini">Casas na planta</div><div class="mini">Lançamentos</div><div class="mini">Aluguel</div></div>
+<p>Responda a sondagem rápida no final. Eu recebo tudo pronto no WhatsApp e já te mando as opções certas, sem enrolação.</p>
+<a class="btn ouro" href="#sondagem">Fazer sondagem rápida</a></section>
 
-<section class="card">
-<span class="tag">DESTAQUE</span>
-<h2>Casa pronta no Guterres</h2>
-<div class="specs"><span>3 quartos</span><span>102 m²</span><span>1 vaga</span><span>Piscina</span></div>
-<div class="price">R$ 420.000</div>
-<p>Área gourmet integrada e piscina privativa. Quer conhecer pessoalmente ou fazer uma simulação?</p>
-<a class="btn whats" href="https://wa.me/5566999385685?text=Oi%2C%20quero%20conhecer%20a%20casa%20do%20Guterres%20de%20R%24%20420%20mil">Chamar no WhatsApp</a>
-</section>
+<section class="card"><span class="tag">DESTAQUE • REVENDA</span><h2>Casa pronta no Guterres</h2>
+<div class="specs"><span>3 quartos</span><span>102 m²</span><span>1 vaga</span><span>Área gourmet</span><span>Piscina</span></div>
+<div class="price">R$ <span>420.000</span></div>
+<p>Casa pronta de construtor, com piscina privativa. Quer conhecer pessoalmente ou simular o financiamento?</p>
+<a class="btn whats" href="https://wa.me/5566999385685?text=Oi%2C%20quero%20conhecer%20a%20casa%20do%20Guterres%20de%20R%24%20420%20mil">Chamar no WhatsApp</a></section>
 
-<section class="card">
-<span class="tag">CAMPANHA ATUAL</span>
-<h2>Casas Pacaembu — Jardim dos Ipês</h2>
-<p>Feirão Tudo Casa até 19/12/2026, com condições de desconto e subsídios do Minha Casa Minha Vida e Ser Família Habitação, conforme análise.</p>
-<a class="btn whats" href="https://wa.me/5566999385685?text=Oi%2C%20quero%20uma%20simula%C3%A7%C3%A3o%20das%20casas%20Pacaembu%20no%20Jardim%20dos%20Ip%C3%AAs">Fazer simulação sem compromisso</a>
-</section>
+<section class="card"><span class="tag">REVENDAS</span><h2>Casas prontas</h2>
+<p>Casas prontas de construtores e de terceiros, em vários bairros de Primavera do Leste. Me diga o valor que você busca na sondagem e eu separo as opções.</p></section>
 
-<section class="card">
-<h2>Simulação rápida</h2>
-<p>Preencha e envie. Eu recebo tudo pronto no WhatsApp e te respondo com os próximos passos.</p>
+<section class="card"><span class="tag">NA PLANTA</span><h2>Casas na planta</h2>
+<p>Para quem quer pagar a entrada parcelada durante a obra e entrar na casa nova. Inclui as casas Pacaembu do Jardim dos Ipês, com subsídios conforme análise.</p></section>
+
+<section class="card"><span class="tag">LANÇAMENTOS</span><h2>Incorporadoras parceiras</h2>
+<ul>
+<li><strong>Campo Incorporadora:</strong> Buritis 6, Fontana, Universitário 1 e 2, Jardim dos Ipês 1 e 2, Portal Business</li>
+<li><strong>Cosentino:</strong> Jardim Europa 5, Jardim das Américas 10</li>
+<li><strong>Riva:</strong> Belvedere, Vila Gramado, Jardim das Araras, Bairro Riva</li>
+<li><strong>PAVIM Zaleski:</strong> Santa Felicidade, Jardim dos Ipês</li>
+</ul>
+<p>Escolha o empreendimento na sondagem ou me chame que eu explico as condições de cada um.</p></section>
+
+<section class="card"><span class="tag">ALUGUEL</span><h2>Casas para alugar</h2>
+<p>Procurando casa de aluguel em Primavera do Leste? Responda a sondagem marcando aluguel e o valor mensal que cabe no seu bolso.</p></section>
+
+<section class="card" id="sondagem"><span class="tag">SONDAGEM RÁPIDA</span><h2>Me conta o que você busca</h2>
+<p>Só tocar nas opções. No final, tudo chega pronto no meu WhatsApp.</p>
 <label>Seu nome</label><input id="nome" placeholder="Como posso te chamar?">
-<label>Renda familiar mensal aproximada</label><input id="renda" inputmode="numeric" placeholder="Ex.: 4500">
-<label>Você tem entrada guardada?</label>
-<select id="entrada"><option>Tenho algum valor</option><option>Ainda não tenho</option><option>Quero usar FGTS</option><option>Não sei</option></select>
-<label>O que você procura?</label>
-<select id="busca"><option>Casa pronta</option><option>Casa Pacaembu / Jardim dos Ipês</option><option>Terreno</option><option>Outro imóvel</option></select>
-<a class="btn whats" href="#" onclick="enviar(event)">Enviar simulação no WhatsApp</a>
-</section>
-<p class="small">Valores e condições sujeitos a análise e disponibilidade. Imagens de divulgação podem ser animadas por IA.</p>
+<label>O que você procura?</label><select id="busca">
+<option>Revenda — casa pronta</option><option>Casa na planta</option>
+<option>Lançamento — Campo Incorporadora</option><option>Lançamento — Cosentino</option>
+<option>Lançamento — Riva</option><option>Lançamento — PAVIM Zaleski</option>
+<option>Aluguel</option><option>Quero vender meu imóvel</option></select>
+<label>Qual valor você busca?</label><select id="valor">
+<option>Até R$ 250 mil</option><option>R$ 250 mil a R$ 400 mil</option><option>R$ 400 mil a R$ 600 mil</option>
+<option>R$ 600 mil a R$ 1 milhão</option><option>Acima de R$ 1 milhão</option><option>Aluguel até R$ 2 mil/mês</option><option>Aluguel acima de R$ 2 mil/mês</option></select>
+<label>Forma de pagamento</label><select id="pagamento"><option>Financiamento</option><option>À vista</option><option>Ainda não sei</option></select>
+<label>Renda familiar mensal</label><select id="renda">
+<option>Até R$ 3 mil</option><option>R$ 3 mil a R$ 5 mil</option><option>R$ 5 mil a R$ 8 mil</option>
+<option>R$ 8 mil a R$ 12 mil</option><option>Acima de R$ 12 mil</option><option>Prefiro falar no WhatsApp</option></select>
+<label>Vai ter permuta?</label><select id="permuta"><option>Não</option><option>Carro</option><option>Terreno</option><option>Casa</option></select>
+<label>Quanto você tem de entrada?</label><select id="entrada">
+<option>Ainda não tenho</option><option>Até R$ 20 mil</option><option>R$ 20 mil a R$ 50 mil</option>
+<option>R$ 50 mil a R$ 100 mil</option><option>Acima de R$ 100 mil</option></select>
+<label>Vai usar FGTS?</label><select id="fgts">
+<option>Não tenho FGTS</option><option>Sim, até R$ 20 mil</option><option>Sim, R$ 20 mil a R$ 50 mil</option>
+<option>Sim, acima de R$ 50 mil</option><option>Não sei quanto tenho</option></select>
+<label>Qual seu nível de interesse?</label><select id="interesse">
+<option>É urgente, quero resolver agora</option><option>Quero resolver em até um mês</option><option>Estou só pesquisando por enquanto</option></select>
+<button class="btn whats" onclick="enviar()">Enviar no WhatsApp</button></section>
+<p class="small">Valores e condições sujeitos a análise, disponibilidade e aprovação de crédito. Imagens de divulgação podem ser animadas por IA.</p>
 </main>
-<div class="sticky"><a class="btn whats" href="https://wa.me/5566999385685?text=Oi%2C%20quero%20uma%20simula%C3%A7%C3%A3o%20sem%20compromisso">Simulação no WhatsApp</a></div>
+<div class="sticky"><a class="btn whats" href="#sondagem">Sondagem rápida no WhatsApp</a></div>
 <script>
-function enviar(e){e.preventDefault();
+function enviar(){
+ const g=id=>document.getElementById(id).value;
  const nome=document.getElementById('nome').value.trim();
- const renda=document.getElementById('renda').value.trim();
- const entrada=document.getElementById('entrada').value;
- const busca=document.getElementById('busca').value;
- const texto=`Oi, sou ${nome||'interessado(a)'}. Quero uma simulação sem compromisso. Procuro: ${busca}. Renda familiar aproximada: R$ ${renda||'não informada'}. Entrada: ${entrada}.`;
+ const texto=`Oi, sou ${nome||'interessado(a)'}. Fiz a sondagem na sua página.\nProcuro: ${g('busca')}\nValor que busco: ${g('valor')}\nPagamento: ${g('pagamento')}\nRenda familiar: ${g('renda')}\nPermuta: ${g('permuta')}\nEntrada: ${g('entrada')}\nFGTS: ${g('fgts')}\nInteresse: ${g('interesse')}`;
  location.href='https://wa.me/5566999385685?text='+encodeURIComponent(texto);}
-</script>
-</body>
-</html>
+</script></body></html>
