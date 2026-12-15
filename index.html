@@ -88,7 +88,7 @@ select,input{width:100%;padding:14px;border-radius:14px;border:1px solid #d8cbb8
 <button onclick="passarFoto(1)" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:#ffffff22;color:#fff;border:0;border-radius:50%;width:52px;height:52px;font-size:30px;cursor:pointer">›</button>
 <a href="https://wa.me/5566999385685?text=Oi%2C%20quero%20conhecer%20a%20casa%20do%20Guterres%20de%20R%24%20420%20mil" style="position:absolute;left:16px;right:16px;bottom:18px;background:#25d366;color:#052e16;text-align:center;font-weight:900;text-decoration:none;padding:16px;border-radius:16px">Quero conhecer pessoalmente</a>
 </div></main><div id="lightbox" onclick="this.style.display='none'" style="display:none;position:fixed;inset:0;background:#000e;z-index:50;place-items:center;padding:18px"><img id="lightimg" style="max-width:100%;max-height:92vh;border-radius:16px"></div>
-<div class="sticky"><a class="btn whats" href="https://wa.me/5566999385685?text=Oi%2C%20quero%20ajuda%20para%20encontrar%20um%20im%C3%B3vel">Falar com o Charlles</a></div>
+
 <script>
 let fotoAtual=0;
 function fotosGaleria(){return [...document.querySelectorAll('#galeria img')];}
@@ -138,7 +138,8 @@ function calcular(){
  +'<div>Prazo até <strong>35 anos</strong> • Juros estimados: <strong>'+juros.toFixed(2).replace('.',',')+'% ao ano + TR</strong></div>'
  +'<div style="margin-top:10px">Valor do imóvel: <strong>'+brl(valor)+'</strong><br>Sua entrada + FGTS: <strong>'+brl(entradaTotal)+'</strong> (referência de entrada: '+brl(entradaRef)+')<br>Valor financiado: <strong>'+brl(financiado)+'</strong><br>Comprometimento da renda: <strong>'+comp.toFixed(0)+'%</strong></div>'
  +aviso
- +'<p style="font-size:13px;color:#5b6575;margin:10px 0 0">Estimativa para você se localizar. A simulação oficial e a aprovação são da Caixa, após análise. Toque em <strong>Enviar no WhatsApp</strong> que eu confiro seu caso sem compromisso.</p>';
+ +'<a href="https://wa.me/5566999385685?text='+encodeURIComponent('Oi, Charlles! Acabei de fazer minha análise na sua página.\nProcuro: '+document.getElementById('busca').value+'\n'+ultimoCalculo+'\nQuero que você confira meu caso, sem compromisso.')+'" style="display:block;margin-top:14px;background:#25d366;color:#052e16;text-align:center;font-weight:900;text-decoration:none;padding:17px;border-radius:16px;font-size:17px">Enviar minha análise para o Charlles</a>'
+ +'<p style="font-size:13px;color:#5b6575;margin:10px 0 0;text-align:center">Estimativa para você se localizar. A simulação oficial e a aprovação são da Caixa, após análise.</p>';
  box.scrollIntoView({behavior:'smooth',block:'center'});
 }
 function enviar(){const g=id=>document.getElementById(id).value;const nome=document.getElementById('nome').value.trim();const tipo=g('busca');
