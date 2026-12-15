@@ -52,67 +52,21 @@ select,input{width:100%;padding:14px;border-radius:14px;border:1px solid #d8cbb8
 <span style="width:76px;height:76px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-size:34px;color:#052e16">▶</span></span>
 <span style="position:absolute;left:16px;bottom:14px;color:#fff;font-weight:900;font-size:19px">Assistir ao depoimento</span></a></section>
 
-<section class="card" id="calculadora"><span class="tag">CALCULADORA DE SIMULAÇÃO</span><h2>Quanto ficaria para você?</h2>
-<p style="color:#5b6575;line-height:1.5">Preencha com os seus números. A conta segue as faixas do <strong>Minha Casa Minha Vida</strong> e o subsídio do <strong>SER Família Habitação</strong> para Primavera do Leste. É uma <strong>simulação estimada</strong>, não é proposta da Caixa.</p>
-<label style="display:block;font-weight:800;margin:14px 0 6px">Valor da casa que você quer (R$)</label>
-<input id="calcValor" type="number" inputmode="numeric" value="210000" min="0" step="1000" style="width:100%;box-sizing:border-box;padding:15px;border:2px solid #d8cfc0;border-radius:14px;font-size:18px;font-weight:700">
-<label style="display:block;font-weight:800;margin:14px 0 6px">Renda familiar mensal bruta (R$)</label>
-<input id="calcRenda" type="number" inputmode="numeric" placeholder="Ex.: 3500" min="0" step="100" style="width:100%;box-sizing:border-box;padding:15px;border:2px solid #d8cfc0;border-radius:14px;font-size:18px;font-weight:700">
-<label style="display:block;font-weight:800;margin:14px 0 6px">Seu FGTS (R$)</label>
-<input id="calcFgts" type="number" inputmode="numeric" value="0" min="0" step="500" style="width:100%;box-sizing:border-box;padding:15px;border:2px solid #d8cfc0;border-radius:14px;font-size:18px;font-weight:700">
-<label style="display:block;font-weight:800;margin:14px 0 6px">Entrada com recursos próprios (R$)</label>
-<input id="calcEntrada" type="number" inputmode="numeric" value="0" min="0" step="500" style="width:100%;box-sizing:border-box;padding:15px;border:2px solid #d8cfc0;border-radius:14px;font-size:18px;font-weight:700">
-<button onclick="calcular()" style="width:100%;margin-top:18px;background:#14213d;color:#fff;border:0;padding:17px;border-radius:16px;font-size:18px;font-weight:900;cursor:pointer">Calcular minha simulação</button>
-<div id="calcResultado" style="display:none;margin-top:18px;background:#f5ede3;border:2px solid #c4a265;border-radius:16px;padding:18px;line-height:1.65"></div>
-<p style="color:#7a8191;font-size:13px;line-height:1.5;margin-top:14px">Simulação meramente estimada, sem valor de proposta ou aprovação. Taxas, subsídios e tetos seguem as regras vigentes do Minha Casa Minha Vida e do SER Família Habitação e podem mudar. O subsídio estadual vale para empreendimentos credenciados e depende de cadastro e disponibilidade. A aprovação final é da Caixa, após análise de crédito, avaliação do imóvel e conferência de documentos. Seguros, taxas e TR não estão incluídos.</p>
-</section>
-<script>
-function brl(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});}
-function calcular(){
- const valor=+document.getElementById('calcValor').value||0, renda=+document.getElementById('calcRenda').value||0, fgts=+document.getElementById('calcFgts').value||0, entrada=+document.getElementById('calcEntrada').value||0;
- const box=document.getElementById('calcResultado'); box.style.display='block';
- if(!valor||!renda){box.innerHTML='<strong>Preencha o valor da casa e a renda familiar</strong> para eu calcular.';return;}
- let faixa,teto,juros,ser;
- if(renda<=3200){faixa='Faixa 1';teto=210000;juros=renda<=2160?4.75:(renda<=2850?5.00:5.25);ser=25000;}
- else if(renda<=5000){faixa='Faixa 2';teto=210000;juros=renda<=3500?5.50:(renda<=4000?6.00:7.00);ser=20000;}
- else if(renda<=9600){faixa='Faixa 3';teto=400000;juros=8.16;ser=10000;}
- else if(renda<=13000){faixa='Faixa 4 (Classe Média)';teto=600000;juros=10.00;ser=8000;}
- else{faixa='Fora do Minha Casa Minha Vida';teto=0;juros=11.50;ser=0;}
- let subFed=0;
- if(renda<=4000){subFed=Math.max(0,Math.round(55000*(4000-Math.max(renda,1500))/(4000-1500)/500)*500); if(renda<=2160)subFed=55000;}
- const dentroTeto=!teto||valor<=teto;
- if(!dentroTeto){subFed=0;}
- const financiado=Math.max(0,valor-fgts-entrada-subFed-ser);
- const meses=420, i=juros/100/12;
- const parcelaSAC=financiado/meses+financiado*i;
- const parcelaPrice=financiado*i/(1-Math.pow(1+i,-meses));
- const comp=parcelaSAC/renda*100;
- let aviso='';
- if(teto&&!dentroTeto)aviso='<p style="color:#8a5a00"><strong>Atenção:</strong> para a sua renda ('+faixa+'), o teto do imóvel em Primavera do Leste é '+brl(teto)+'. Acima disso, o enquadramento muda e o subsídio federal pode cair. Fala comigo que eu te mostro o caminho.</p>';
- if(comp>30)aviso+='<p style="color:#8a5a00"><strong>Parcela acima de 30% da renda.</strong> A Caixa costuma limitar o comprometimento. Aumentar a entrada, usar FGTS ou escolher um imóvel de menor valor ajuda a aprovar.</p>';
- const texto='Oi, Charlles! Fiz a simulação na sua página: casa de '+brl(valor)+', renda familiar '+brl(renda)+', FGTS '+brl(fgts)+', entrada '+brl(entrada)+'. Resultado estimado: '+faixa+', parcela inicial em torno de '+brl(parcelaSAC)+'. Quero a simulação oficial, sem compromisso.';
- box.innerHTML='<div style="font-size:14px;font-weight:900;letter-spacing:.06em;color:#8a6d3b">RESULTADO ESTIMADO • '+faixa.toUpperCase()+'</div>'
- +'<div style="font-size:30px;font-weight:900;color:#14213d;margin:6px 0">Parcela inicial: '+brl(parcelaSAC)+'<span style="font-size:15px;color:#5b6575">/mês (SAC, cai com o tempo)</span></div>'
- +'<div>Parcela fixa estimada (Price): <strong>'+brl(parcelaPrice)+'/mês</strong> • Prazo: <strong>até 35 anos</strong> • Juros estimados: <strong>'+juros.toFixed(2).replace('.',',')+'% ao ano + TR</strong></div>'
- +'<div style="margin-top:10px">Valor da casa: <strong>'+brl(valor)+'</strong><br>Subsídio federal estimado: <strong>'+(subFed?('até '+brl(subFed)):'sem subsídio nesta faixa')+'</strong><br>Subsídio SER Família (MT): <strong>'+(ser?('até '+brl(ser)):'não se aplica')+'</strong><br>Seu FGTS: <strong>'+brl(fgts)+'</strong> • Sua entrada: <strong>'+brl(entrada)+'</strong><br>Valor financiado estimado: <strong>'+brl(financiado)+'</strong><br>Comprometimento da renda: <strong>'+comp.toFixed(0)+'%</strong></div>'
- +aviso
- +'<a href="https://wa.me/5566999385685?text='+encodeURIComponent(texto)+'" style="display:block;margin-top:14px;background:#25d366;color:#052e16;text-align:center;font-weight:900;text-decoration:none;padding:16px;border-radius:16px">Enviar minha simulação no WhatsApp</a>'
- +'<p style="font-size:13px;color:#5b6575;margin:10px 0 0">Isto é apenas uma simulação estimada. A simulação oficial e a aprovação são da Caixa, após análise.</p>';
- box.scrollIntoView({behavior:'smooth',block:'center'});
-}
-</script>
-<section class="card" id="sondagem"><span class="tag">SONDAGEM RÁPIDA</span><h2 id="titulo">Me conta o que você busca</h2>
+<section class="card" id="sondagem"><span class="tag">COMECE POR AQUI</span><h2 id="titulo">O que você procura?</h2><p style="color:#5b6575;line-height:1.5">Escolha casa, terreno ou aluguel, informe seus números e veja a parcela estimada. Depois é só enviar para mim no WhatsApp.</p>
 <label>Seu nome</label><input id="nome" placeholder="Como posso te chamar?">
 <label>Você procura</label><select id="busca" onchange="ajustar()">
 <option>Revenda — casa pronta</option><option>Casa na planta</option><option>Terreno</option><option>Aluguel</option><option>Quero vender meu imóvel</option></select>
 
 <div id="compra">
-<label>Qual valor você busca?</label><select id="valor"><option>Até R$ 250 mil</option><option>R$ 250 mil a R$ 400 mil</option><option>R$ 400 mil a R$ 600 mil</option><option>R$ 600 mil a R$ 1 milhão</option><option>Acima de R$ 1 milhão</option></select>
+<label>Valor do imóvel que você busca (R$)</label><input id="calcValor" type="number" inputmode="numeric" value="210000" min="0" step="1000">
 <label>Forma de pagamento</label><select id="pagamento"><option>Financiamento</option><option>À vista</option><option>Ainda não sei</option></select>
-<label>Renda familiar mensal</label><select id="renda"><option>Até R$ 3 mil</option><option>R$ 3 mil a R$ 5 mil</option><option>R$ 5 mil a R$ 8 mil</option><option>R$ 8 mil a R$ 12 mil</option><option>Acima de R$ 12 mil</option><option>Prefiro falar no WhatsApp</option></select>
+<label>Renda familiar mensal bruta (R$)</label><input id="calcRenda" type="number" inputmode="numeric" placeholder="Ex.: 3500" min="0" step="100">
 <label>Vai ter permuta?</label><select id="permuta"><option>Não</option><option>Carro</option><option>Terreno</option><option>Casa</option></select>
-<label>Quanto tem de entrada?</label><select id="entrada"><option>Ainda não tenho</option><option>Até R$ 20 mil</option><option>R$ 20 mil a R$ 50 mil</option><option>R$ 50 mil a R$ 100 mil</option><option>Acima de R$ 100 mil</option></select>
-<label>Vai usar FGTS?</label><select id="fgts"><option>Não tenho FGTS</option><option>Sim, até R$ 20 mil</option><option>Sim, R$ 20 mil a R$ 50 mil</option><option>Sim, acima de R$ 50 mil</option><option>Não sei quanto tenho</option></select>
+<label>Quanto tem de entrada? (R$)</label><input id="calcEntrada" type="number" inputmode="numeric" value="0" min="0" step="500">
+<label>Seu FGTS (R$)</label><input id="calcFgts" type="number" inputmode="numeric" value="0" min="0" step="500">
+<button type="button" onclick="calcular()" style="width:100%;margin-top:16px;background:#14213d;color:#fff;border:0;padding:16px;border-radius:16px;font-size:17px;font-weight:900;cursor:pointer">Calcular minha parcela</button>
+<div id="calcResultado" style="display:none;margin-top:16px;background:#f5ede3;border:2px solid #c4a265;border-radius:16px;padding:16px;line-height:1.65"></div>
+<p style="color:#7a8191;font-size:13px;line-height:1.5">Cálculo estimado da parcela (SAC e Price) conforme a sua faixa de renda no Minha Casa Minha Vida. Não é proposta nem aprovação da Caixa. Subsídios podem existir conforme análise, mas não são garantidos e por isso não entram nesta conta. Seguros, taxas e TR não incluídos.</p>
 </div>
 
 <div id="aluguel" class="oculto">
@@ -150,11 +104,44 @@ function abrir(tipo){document.getElementById('busca').value=tipo;ajustar();docum
 function ajustar(){const tipo=document.getElementById('busca').value;const aluguel=tipo==='Aluguel';
 document.getElementById('aluguel').classList.toggle('oculto',!aluguel);
 document.getElementById('compra').classList.toggle('oculto',aluguel);
-document.getElementById('titulo').textContent=aluguel?'Sondagem de aluguel':'Me conta o que você busca';}
+document.getElementById('titulo').textContent=aluguel?'Sondagem de aluguel':'O que você procura?';}
+
+let ultimoCalculo='';
+function brl(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});}
+function calcular(){
+ const valor=+document.getElementById('calcValor').value||0, renda=+document.getElementById('calcRenda').value||0, fgts=+document.getElementById('calcFgts').value||0, entrada=+document.getElementById('calcEntrada').value||0;
+ const box=document.getElementById('calcResultado'); box.style.display='block';
+ if(!valor||!renda){box.innerHTML='<strong>Informe o valor do imóvel e a renda familiar</strong> para calcular.';ultimoCalculo='';return;}
+ let faixa,teto,juros;
+ if(renda<=3200){faixa='Faixa 1';teto=210000;juros=renda<=2160?4.75:(renda<=2850?5.00:5.25);}
+ else if(renda<=5000){faixa='Faixa 2';teto=210000;juros=renda<=3500?5.50:(renda<=4000?6.00:7.00);}
+ else if(renda<=9600){faixa='Faixa 3';teto=400000;juros=8.16;}
+ else if(renda<=13000){faixa='Faixa 4 (Classe Média)';teto=600000;juros=10.00;}
+ else{faixa='Fora do Minha Casa Minha Vida';teto=0;juros=11.50;}
+ const entradaTotal=entrada+fgts;
+ const financiado=Math.max(0,valor-entradaTotal);
+ const entradaRef=Math.round(valor*0.20);
+ const meses=420, i=juros/100/12;
+ const sac=financiado/meses+financiado*i;
+ const price=financiado*i/(1-Math.pow(1+i,-meses));
+ const comp=sac/renda*100;
+ let aviso='';
+ if(teto&&valor>teto)aviso+='<p style="color:#8a5a00"><strong>Atenção ao teto:</strong> para a sua renda ('+faixa+'), o limite do imóvel em Primavera do Leste é '+brl(teto)+'. Acima disso o enquadramento muda. Eu te mostro as opções no WhatsApp.</p>';
+ if(entradaTotal<entradaRef)aviso+='<p style="color:#8a5a00"><strong>Entrada:</strong> como referência, os bancos financiam em torno de 80% do valor, ou seja, entrada em torno de '+brl(entradaRef)+' para este imóvel. Você informou '+brl(entradaTotal)+' (entrada + FGTS). Subsídios, quando aprovados, podem ajudar a compor essa entrada.</p>';
+ if(comp>30)aviso+='<p style="color:#8a5a00"><strong>Parcela acima de 30% da renda.</strong> A Caixa costuma limitar o comprometimento. Entrada maior ou imóvel de menor valor ajuda na aprovação.</p>';
+ ultimoCalculo='Cálculo estimado: '+faixa+', imóvel '+brl(valor)+', renda '+brl(renda)+', entrada '+brl(entrada)+', FGTS '+brl(fgts)+', financiado '+brl(financiado)+', parcela inicial SAC '+brl(sac)+', Price '+brl(price)+'.';
+ box.innerHTML='<div style="font-size:13px;font-weight:900;letter-spacing:.06em;color:#8a6d3b">SUA PARCELA ESTIMADA • '+faixa.toUpperCase()+'</div>'
+ +'<div style="font-size:28px;font-weight:900;color:#14213d;margin:6px 0">'+brl(sac)+'<span style="font-size:14px;color:#5b6575">/mês no início (SAC, cai com o tempo)</span></div>'
+ +'<div>Parcela fixa (Price): <strong>'+brl(price)+'/mês</strong> • Prazo até <strong>35 anos</strong> • Juros estimados: <strong>'+juros.toFixed(2).replace('.',',')+'% ao ano + TR</strong></div>'
+ +'<div style="margin-top:10px">Valor do imóvel: <strong>'+brl(valor)+'</strong><br>Sua entrada + FGTS: <strong>'+brl(entradaTotal)+'</strong> (referência de entrada: '+brl(entradaRef)+')<br>Valor financiado: <strong>'+brl(financiado)+'</strong><br>Comprometimento da renda: <strong>'+comp.toFixed(0)+'%</strong></div>'
+ +aviso
+ +'<p style="font-size:13px;color:#5b6575;margin:10px 0 0">Estimativa para você se localizar. A simulação oficial e a aprovação são da Caixa, após análise. Toque em <strong>Enviar no WhatsApp</strong> que eu confiro seu caso sem compromisso.</p>';
+ box.scrollIntoView({behavior:'smooth',block:'center'});
+}
 function enviar(){const g=id=>document.getElementById(id).value;const nome=document.getElementById('nome').value.trim();const tipo=g('busca');
 let texto=`Oi, sou ${nome||'interessado(a)'}. Fiz a sondagem na sua página.\nProcuro: ${tipo}`;
 if(tipo==='Aluguel'){texto+=`\nValor mensal: ${g('aluguelValor')}\nQuartos: ${g('quartos')}\nGaragem: ${g('garagem')}\nGarantia: ${g('garantia')}\nMudança: ${g('mudanca')}`;}
-else{texto+=`\nValor que busco: ${g('valor')}\nPagamento: ${g('pagamento')}\nRenda familiar: ${g('renda')}\nPermuta: ${g('permuta')}\nEntrada: ${g('entrada')}\nFGTS: ${g('fgts')}`;}
+else{texto+=`\nValor do imóvel: R$ ${g('calcValor')}\nPagamento: ${g('pagamento')}\nRenda familiar: R$ ${g('calcRenda')}\nPermuta: ${g('permuta')}\nEntrada: R$ ${g('calcEntrada')}\nFGTS: R$ ${g('calcFgts')}`; if(ultimoCalculo)texto+=`\n${ultimoCalculo}`;}
 texto+=`\nInteresse: ${g('interesse')}`;
 location.href='https://wa.me/5566999385685?text='+encodeURIComponent(texto);}
 </script></body></html>
